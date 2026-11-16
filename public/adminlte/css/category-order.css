@@ -1,0 +1,33 @@
+#categories-table .category-order {
+    display: none;
+}
+
+#categories-table .category-drag {
+    width: 56px;
+    white-space: nowrap;
+}
+
+#categories-table .category-grip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 40px;
+    padding: 8px 4px;
+    font-size: 22px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+#categories-table .category-grip i {
+    pointer-events: none;
+}
+
+#categories-table .category-grip:active {
+    cursor: grabbing;
+}
+
+#categories-table[aria-busy="true"] .category-grip {
+    cursor: wait;
+}

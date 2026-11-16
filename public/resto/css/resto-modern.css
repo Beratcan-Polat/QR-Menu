@@ -1,0 +1,242 @@
+/* ============================================================
+   Resto — modern design layer (2026)                RESTO-MODERN-BUILD: r1
+   A warm, upscale restaurant refresh over the existing markup.
+   Loaded LAST so it wins. Design-layer only — markup untouched.
+   Accent: gold (#c8992f) on charcoal.
+   ============================================================ */
+
+:root {
+  --bg: #ffffff;
+  --text: #221f1a;                 /* warm near-black body text */
+  --muted: #6f6a61;                /* secondary copy */
+  --faint: #9a948a;                /* meta / dates */
+  --line: #ece8e1;                 /* hairlines */
+  --line-strong: #ddd7cd;
+  --gold: #c8992f;                 /* primary accent */
+  --gold-bright: #d9ad3c;          /* accent on dark backgrounds */
+  --gold-deep: #a97d1e;            /* hover / borders */
+  --charcoal: #1a1713;             /* footer */
+  --charcoal-2: #141110;           /* copyright bar */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(28,22,14,.05), 0 6px 20px rgba(28,22,14,.07);
+  --shadow-hover: 0 18px 40px rgba(28,22,14,.16);
+  --gap: 26px;
+}
+
+/* ---------- base ---------- */
+body {
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html { scroll-behavior: smooth; }
+img { max-width: 100%; height: auto; }
+a { transition: color .18s ease; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- navbar ---------- */
+/* transparent over the hero, hide-on-scroll-down, cream when scrolled.
+   the brand is a two-state sprite (white glyph over hero, dark glyph when
+   scrolled on light) so the scrolled bar MUST stay light. */
+.probootstrap-navbar {
+  transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+  will-change: transform;
+}
+.probootstrap-navbar:not(.scrolled)::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: -1;
+  background: linear-gradient(to bottom, rgba(15,11,7,.55), rgba(15,11,7,0));
+  pointer-events: none;
+}
+.probootstrap-navbar.sleep { transform: translateY(-100%); }
+.probootstrap-navbar.awake { transform: translateY(0); }
+
+.probootstrap-navbar .navbar-nav > li > a {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  position: relative;
+  color: #fff;
+}
+.probootstrap-navbar:not(.scrolled) .navbar-nav > li > a { text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+/* animated gold underline */
+.probootstrap-navbar .navbar-nav > li > a::after {
+  content: ""; position: absolute; left: 15px; right: 15px; bottom: 12px; height: 2px;
+  background: var(--gold-bright); transform: scaleX(0); transform-origin: center;
+  transition: transform .2s ease;
+}
+.probootstrap-navbar .navbar-nav > li:hover > a::after,
+.probootstrap-navbar .navbar-nav > li.active > a::after { transform: scaleX(1); }
+.probootstrap-navbar .navbar-nav > li:hover > a,
+.probootstrap-navbar .navbar-nav > li.active > a { color: var(--gold-bright) !important; }
+
+/* scrolled: keep it light so the dark logo glyph is visible */
+.probootstrap-navbar.scrolled {
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 1px 0 var(--line), 0 6px 24px rgba(28,22,14,.08);
+  backdrop-filter: saturate(1.1) blur(4px);
+}
+.probootstrap-navbar.scrolled .navbar-nav > li > a { color: #4a453d !important; text-shadow: none; }
+.probootstrap-navbar.scrolled .navbar-nav > li:hover > a,
+.probootstrap-navbar.scrolled .navbar-nav > li.active > a { color: var(--gold-deep) !important; }
+.probootstrap-navbar.scrolled .navbar-nav > li > a::after { background: var(--gold-deep); }
+
+/* ---------- headings (script + uppercase pair) ---------- */
+.probootstrap-heading .primary-heading { color: var(--gold); }
+/* on dark image bands the script needs a brighter gold + slight lift */
+.probootstrap-section-bg .probootstrap-heading .primary-heading,
+.flexslider .probootstrap-slider-text .primary-heading {
+  color: var(--gold-bright); text-shadow: 0 2px 14px rgba(0,0,0,.35);
+}
+.probootstrap-heading .secondary-heading { letter-spacing: .06em; }
+.probootstrap-section-bg .probootstrap-heading .secondary-heading,
+.flexslider .probootstrap-slider-text .secondary-heading { text-shadow: 0 2px 18px rgba(0,0,0,.4); }
+.probootstrap-heading .seperator { color: var(--gold); letter-spacing: .5em; opacity: .8; }
+
+/* ---------- hero: richer, warmer overlay for contrast + mood ---------- */
+.flexslider .slides > li.overlay:before {
+  background: linear-gradient(to bottom,
+    rgba(18,13,8,.55) 0%,
+    rgba(18,13,8,.30) 42%,
+    rgba(18,13,8,.62) 100%) !important;
+}
+.flexslider .probootstrap-slider-text .sub-heading { color: rgba(255,255,255,.82); }
+.flexslider .probootstrap-slider-text .sub-heading a { color: var(--gold-bright); }
+
+/* ---------- dark image heading bands (Specialties / Menu / Reservation / Events) ---------- */
+.probootstrap-section-bg.overlay:before {
+  background: linear-gradient(to bottom,
+    rgba(18,13,8,.42), rgba(18,13,8,.58)) !important;
+}
+
+/* ---------- white content sections (Discover / Contact) stay dark-on-light ---------- */
+.probootstrap-section.probootstrap-bg-white p { color: var(--muted); }
+.probootstrap-heading.dark .secondary-heading { color: var(--text); }
+
+/* ---------- "read more / about us" underline link → gold ---------- */
+.probootstrap-custom-link { color: var(--text); font-weight: 700; letter-spacing: .08em; }
+.probootstrap-custom-link:after { background: var(--line-strong); }
+.probootstrap-custom-link:before,
+.probootstrap-custom-link:hover:before { background: var(--gold); }
+.probootstrap-custom-link:hover { color: var(--gold-deep); }
+
+/* ---------- specialty cells: rounded cards + soft shadow + image zoom ---------- */
+.probootstrap-cell-retro .half { padding: 0 12px; }
+@media (max-width: 767.98px) { .probootstrap-cell-retro .half { padding: 0; } }
+.probootstrap-cell {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: var(--gap);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.probootstrap-cell:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.probootstrap-cell .image { transition: transform .6s ease; }
+.probootstrap-cell:hover .image { transform: scale(1.06); }
+.probootstrap-cell .text { padding: 34px; }
+.probootstrap-cell .text h3 { letter-spacing: .04em; }
+.probootstrap-cell .text p.price { color: var(--gold); font-weight: 700; }
+/* retire the dated speech-bubble pointer */
+.probootstrap-cell .text:before { display: none !important; }
+
+/* ---------- menu list: refined rows, gold prices, hover ---------- */
+.menus li { padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.menus li:last-child { border-bottom: 0; }
+.menus li .image img {
+  border: 2px solid var(--line); transition: border-color .2s ease, transform .3s ease;
+}
+.menus li:hover .image img { border-color: var(--gold); transform: scale(1.04); }
+.menus li .text h3 { transition: color .18s ease; }
+.menus li:hover .text h3 { color: var(--gold-deep); }
+.menus li .text .price { color: var(--gold); font-weight: 700; }
+
+/* ---------- events: rounded cards, lift, image zoom ---------- */
+.probootstrap-block-image {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.probootstrap-block-image:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.probootstrap-block-image figure { margin: 0; overflow: hidden; }
+.probootstrap-block-image figure img { width: 100%; display: block; transition: transform .6s ease; }
+.probootstrap-block-image:hover figure img { transform: scale(1.06); }
+.probootstrap-block-image .text .date { color: var(--gold-deep); letter-spacing: .18em; }
+.probootstrap-block-image .text h3 a { transition: color .18s ease; }
+.probootstrap-block-image .text h3 a:hover { color: var(--gold-deep); }
+
+/* ---------- buttons: gold pills with lift ---------- */
+.btn.btn-primary {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .08em;
+  box-shadow: 0 6px 16px rgba(168,125,30,.28);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.btn.btn-primary:hover, .btn.btn-primary:active, .btn.btn-primary:focus {
+  background: var(--gold-deep);
+  border-color: var(--gold-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(168,125,30,.34);
+}
+.btn.btn-ghost { border-color: var(--gold); color: var(--gold-deep); }
+.btn.btn-ghost:hover { background: var(--gold); color: #fff; }
+.btn.btn-block, input.btn-block { display: block; width: 100%; }
+
+/* ---------- forms: rounded, warm, gold focus ---------- */
+.probootstrap-form label {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .1em;
+  font-weight: 700; color: var(--muted); margin-bottom: 6px;
+}
+.probootstrap-form .form-control {
+  height: 50px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #fbfaf7;
+  color: var(--text);
+}
+.probootstrap-form textarea.form-control { min-height: 150px; }
+.probootstrap-form .form-control:focus {
+  border-color: var(--gold) !important;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(200,153,47,.16) !important;
+}
+.probootstrap-form .form-group .form-field .icon { color: var(--gold); }
+
+/* ---------- footer: warm charcoal + gold accents ---------- */
+.probootstrap-footer { background: var(--charcoal); color: rgba(255,255,255,.66); }
+.probootstrap-footer h3 {
+  color: #fff; letter-spacing: .16em; position: relative; padding-bottom: 12px; margin-bottom: 18px;
+}
+.probootstrap-footer h3:after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 42px; height: 2px; background: var(--gold);
+}
+.probootstrap-footer p { color: rgba(255,255,255,.66); }
+.probootstrap-footer a:hover { color: var(--gold-bright); }
+
+.probootstrap-copyright { background: var(--charcoal-2); }
+.probootstrap-copyright p { color: rgba(255,255,255,.5); }
+.probootstrap-copyright a { color: rgba(255,255,255,.55); }
+.probootstrap-copyright a:hover { color: var(--gold-bright); }
+.probootstrap-footer-social li a { color: rgba(255,255,255,.5); transition: color .18s ease; }
+.probootstrap-footer-social li a:hover { color: var(--gold-bright); }
+
+/* ---------- Bootstrap 5 removed the .media object — flex shim (defensive; this
+   template ships no .media markup, but kept per the shared modern-layer pattern) ---------- */
+.media { display: flex; align-items: flex-start; }
+.media > .media-left, .media > .pull-left { flex-shrink: 0; margin-right: 16px; }
+.media > .media-body { flex: 1; min-width: 0; }
+.media .media-object { max-width: 100px; height: auto; border-radius: var(--radius-sm); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 767.98px) {
+  .probootstrap-cell .text { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .probootstrap-cell, .probootstrap-block-image, .probootstrap-cell .image,
+  .probootstrap-block-image figure img, .btn.btn-primary { transition: none; }
+}
