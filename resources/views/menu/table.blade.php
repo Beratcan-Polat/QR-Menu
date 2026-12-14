@@ -3,7 +3,7 @@
 @section('title', $table->table_number . ' - QR Menü')
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('resto/css/table-order.css') }}?v=5">
+<link rel="stylesheet" href="{{ asset('resto/css/table-order.css') }}?v=6">
 @endpush
 
 @section('content')
