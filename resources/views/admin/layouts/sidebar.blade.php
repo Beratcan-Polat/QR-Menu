@@ -24,6 +24,39 @@
 
                 <li class="nav-item">
                     <a
+                        href="{{ route('admin.operations.index') }}"
+                        @class([ 'nav-link' , 'active'=> request()->routeIs('admin.operations.*'),
+                        ])
+                        >
+                        <i class="nav-icon bi bi-grid-1x2" aria-hidden="true"></i>
+                        <p>Masalar &amp; Operasyon</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        href="{{ route('admin.sessions.index') }}"
+                        @class([ 'nav-link' , 'active'=> request()->routeIs('admin.sessions.*'),
+                        ])
+                        >
+                        <i class="nav-icon bi bi-clock-history" aria-hidden="true"></i>
+                        <p>Geçmiş Adisyonlar</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        href="{{ route('admin.tables.index') }}"
+                        @class([ 'nav-link' , 'active'=> request()->routeIs('admin.tables.*'),
+                        ])
+                        >
+                        <i class="nav-icon bi bi-table" aria-hidden="true"></i>
+                        <p>Masalar</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
                         href="{{ route('admin.categories.index') }}"
                         @class([ 'nav-link' , 'active'=> request()->routeIs('admin.categories.*'),
                         ])
@@ -63,6 +96,17 @@
                         >
                         <i class="nav-icon bi bi-images" aria-hidden="true"></i>
                         <p>Menü Ayarları</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a
+                        href="{{ route('admin.restaurant.edit') }}"
+                        @class([ 'nav-link' , 'active'=> request()->routeIs('admin.restaurant.*'),
+                        ])
+                        >
+                        <i class="nav-icon bi bi-geo-alt" aria-hidden="true"></i>
+                        <p>Restoran &amp; Konum</p>
                     </a>
                 </li>
 

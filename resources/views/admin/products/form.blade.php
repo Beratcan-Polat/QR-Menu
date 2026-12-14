@@ -129,4 +129,34 @@
     @error('is_available')
     <div class="text-danger small mt-1">{{ $message }}</div>
     @enderror
+
+    @php
+        $selectedTags = old('tags', $product->tags ?? []);
+        if (! is_array($selectedTags)) {
+            $selectedTags = [];
+        }
+    @endphp
+
+    <div class="mt-3">
+        <label class="form-label d-block">Alerjen &amp; Etiket Rozetleri</label>
+        <div class="d-flex flex-wrap gap-3">
+            @foreach (\App\Models\Product::AVAILABLE_TAGS as $tagKey => $tagMeta)
+            <div class="form-check">
+                <input
+                    id="tag-{{ $tagKey }}"
+                    type="checkbox"
+                    name="tags[]"
+                    value="{{ $tagKey }}"
+                    class="form-check-input"
+                    @checked(in_array($tagKey, $selectedTags, true))>
+                <label for="tag-{{ $tagKey }}" class="form-check-label">
+                    <span class="badge {{ $tagMeta['badge'] }}">{{ $tagMeta['label'] }}</span>
+                </label>
+            </div>
+            @endforeach
+        </div>
+        @error('tags')
+        <div class="text-danger small mt-1">{{ $message }}</div>
+        @enderror
+    </div>
 </div>

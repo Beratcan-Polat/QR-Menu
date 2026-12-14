@@ -17,7 +17,7 @@
 
         <nav id="menu-navigation" class="navbar-collapse collapse" aria-label="Menü kategorileri">
             <ul class="nav navbar-nav ms-auto">
-                @foreach ($categories as $category)
+                @foreach (($categories ?? collect()) as $category)
                 <li><a href="#category-{{ $category->id }}">{{ $category->name }}</a></li>
                 @endforeach
             </ul>

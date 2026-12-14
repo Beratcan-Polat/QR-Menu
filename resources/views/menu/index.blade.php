@@ -22,12 +22,22 @@
             <label for="search" class="form-label">Menüde bir lezzet ara</label>
             <div class="d-flex gap-2">
                 <input id="search" type="search" name="search" value="{{ $search }}" class="form-control" placeholder="Kahve, tatlı, yemek..." maxlength="100">
+                @if (! empty($selectedTag))
+                <input type="hidden" name="tag" value="{{ $selectedTag }}">
+                @endif
                 <button type="submit" class="btn btn-primary">Ara</button>
             </div>
-            @if ($search !== '')
-            <a href="{{ route('menu.index') }}#products" class="d-inline-block mt-2 small">Aramayı temizle</a>
+            @if ($search !== '' || ! empty($selectedTag))
+            <a href="{{ route('menu.index') }}#products" class="d-inline-block mt-2 small">Filtreleri temizle</a>
             @endif
         </form>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+            <a href="{{ route('menu.index', array_filter(['search' => $search])) }}#products" class="btn btn-sm {{ empty($selectedTag) ? 'btn-primary' : 'btn-outline-secondary' }}">Tümü</a>
+            @foreach (\App\Models\Product::AVAILABLE_TAGS as $tagKey => $tagMeta)
+            <a href="{{ route('menu.index', array_filter(['search' => $search, 'tag' => $tagKey])) }}#products" class="btn btn-sm {{ ($selectedTag ?? '') === $tagKey ? 'btn-primary' : 'btn-outline-secondary' }}">{{ $tagMeta['label'] }}</a>
+            @endforeach
+        </div>
 
         <div id="products">
             @if ($categories->isNotEmpty())
@@ -69,6 +79,15 @@
                                     <h3>{{ $product->name }}</h3>
                                     @if ($product->description)
                                     <p>{{ $product->description }}</p>
+                                    @endif
+                                    @if (! empty($product->tags))
+                                    <div class="d-flex flex-wrap gap-1 mt-1">
+                                        @foreach ($product->tags as $tagKey)
+                                            @if (isset(\App\Models\Product::AVAILABLE_TAGS[$tagKey]))
+                                            <span class="badge {{ \App\Models\Product::AVAILABLE_TAGS[$tagKey]['badge'] }}">{{ \App\Models\Product::AVAILABLE_TAGS[$tagKey]['label'] }}</span>
+                                            @endif
+                                        @endforeach
+                                    </div>
                                     @endif
                                     @if (! $product->is_available)
                                     <span class="badge text-bg-secondary mt-2">Tükendi</span>

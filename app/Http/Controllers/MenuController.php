@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\MenuSetting;
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class MenuController extends Controller
@@ -12,10 +13,17 @@ class MenuController extends Controller
     {
         $search = $request->query('search', '');
         $search = is_string($search) ? mb_substr(trim($search), 0, 100) : '';
+        $selectedTag = $request->query('tag', '');
+        $selectedTag = is_string($selectedTag) && array_key_exists($selectedTag, Product::AVAILABLE_TAGS)
+            ? $selectedTag
+            : '';
 
-        $filter = function ($query) use ($search) {
+        $filter = function ($query) use ($search, $selectedTag) {
             if ($search !== '') {
                 $query->where('name', 'like', '%' . $search . '%');
+            }
+            if ($selectedTag !== '') {
+                $query->whereJsonContains('tags', $selectedTag);
             }
         };
 
@@ -31,6 +39,6 @@ class MenuController extends Controller
 
         $setting = MenuSetting::find(1);
 
-        return view('menu.index', compact('categories', 'search', 'setting'));
+        return view('menu.index', compact('categories', 'search', 'selectedTag', 'setting'));
     }
 }

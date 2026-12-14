@@ -3,6 +3,7 @@
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>@yield('title', 'Yönetim Paneli') | QR Menü</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->

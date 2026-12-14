@@ -31,8 +31,10 @@ class ProductController extends Controller
     public function store(StoreProductRequest $request)
     {
         $validated = $request->validated();
-        unset($validated['image'], $validated['remove_image']);
+        $rawOptions = $validated['options'] ?? [];
+        unset($validated['image'], $validated['remove_image'], $validated['options']);
         $validated['is_available'] = $request->boolean('is_available');
+        $validated['tags'] = array_values(array_unique($validated['tags'] ?? []));
         $imagePath = null;
 
         if ($request->hasFile('image')) {
@@ -46,7 +48,22 @@ class ProductController extends Controller
         }
 
         try {
-            Product::create($validated);
+            $product = Product::create($validated);
+
+            foreach ($rawOptions as $option) {
+                $groupName = trim((string) ($option['group_name'] ?? ''));
+                $optionName = trim((string) ($option['name'] ?? ''));
+
+                if ($groupName === '' || $optionName === '') {
+                    continue;
+                }
+
+                $product->options()->create([
+                    'group_name' => $groupName,
+                    'name' => $optionName,
+                    'extra_price' => (int) round(((float) ($option['extra_price'] ?? 0)) * 100),
+                ]);
+            }
         } catch (Throwable $exception) {
             if ($imagePath) {
                 Storage::disk('public')->delete($imagePath);
@@ -62,6 +79,8 @@ class ProductController extends Controller
     {
         $categories = Category::orderBy('sort_order')->orderBy('id')->get();
 
+        $product->load(['options' => fn ($query) => $query->orderBy('group_name')->orderBy('id')]);
+
         return view('admin.products.edit', compact('product', 'categories'));
     }
 
@@ -69,8 +88,9 @@ class ProductController extends Controller
     public function update(StoreProductRequest $request, Product $product)
     {
         $validated = $request->validated();
-        unset($validated['image'], $validated['remove_image']);
+        unset($validated['image'], $validated['remove_image'], $validated['options']);
         $validated['is_available'] = $request->boolean('is_available');
+        $validated['tags'] = array_values(array_unique($validated['tags'] ?? []));
         $oldImage = $product->image;
         $imagePath = null;
 

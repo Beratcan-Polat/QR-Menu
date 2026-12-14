@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    'payment' => [
+        'gateway' => env('PAYMENT_GATEWAY', 'iyzico'),
+    ],
+
+    'iyzico' => [
+        'api_key' => env('IYZICO_API_KEY'),
+        'secret_key' => env('IYZICO_SECRET_KEY'),
+        'base_url' => env('IYZICO_BASE_URL', 'https://sandbox-api.iyzipay.com'),
+        'prefix' => env('IYZICO_PREFIX', 'QRMENU'),
+    ],
+
 ];

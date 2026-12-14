@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Product;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreProductRequest extends FormRequest
@@ -21,6 +22,12 @@ class StoreProductRequest extends FormRequest
             'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp'],
             'is_available' => ['required', 'boolean'],
             'remove_image' => ['nullable', 'boolean'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['string', 'in:' . implode(',', array_keys(Product::AVAILABLE_TAGS))],
+            'options' => ['nullable', 'array'],
+            'options.*.group_name' => ['nullable', 'string', 'max:100'],
+            'options.*.name' => ['nullable', 'string', 'max:100'],
+            'options.*.extra_price' => ['nullable', 'numeric', 'min:0', 'max:99999'],
         ];
     }
 

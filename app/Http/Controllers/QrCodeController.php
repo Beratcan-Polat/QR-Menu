@@ -32,7 +32,7 @@ class QrCodeController extends Controller
             ]
         ], [
             'menu_url.required' => 'Menü bağlantısı zorunludur.',
-            'menu_url.string' => 'Menü bağlantısı metin olmaslıdır.',
+            'menu_url.string' => 'Menü bağlantısı metin olmalıdır.',
             'menu_url.max' => 'Menü bağlantısı en fazla 2048 karakter olabilir.',
         ]);
 
