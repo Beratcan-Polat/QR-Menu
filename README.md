@@ -14,7 +14,7 @@ Müşteriler herhangi bir kayıt veya giriş işlemi yapmadan masadaki QR kodu o
 
 | Masa Menüsü & Etiket Filtreleme | Ürün Detayı & Opsiyon Seçimi |
 | :---: | :---: |
-| <img src="docs/screenshots/mobile-menu.png" alt="Mobil Masa Menüsü" width="280"> | <img src="docs/screenshots/mobile-product-modal.png" alt="Ürün Opsiyon Seçimi" width="280"> |
+| <img src="docs/screenshots/mobile-menu.jpg" alt="Mobil Masa Menüsü" width="280"> | <img src="docs/screenshots/mobile-product-modal.jpg" alt="Ürün Opsiyon Seçimi" width="280"> |
 
 ### Yönetim ve Operasyon Paneli
 
